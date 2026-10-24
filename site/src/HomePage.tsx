@@ -73,12 +73,12 @@ export function HomePage() {
                 du programme sont démontrés
               </>
             )}
-            . Les autres y figurent quand même : l'aire du disque, le théorème
-            du toit, Moivre–Laplace sont écrits en Lean, mais leur démonstration
-            est admise, et ils portent cette mention sur le site comme dans le
-            livre. Les écrire sans les démontrer permet de compter ce qui
-            manque, plutôt que de le passer sous silence — c'est une des choses
-            que ce travail cherche à mesurer.
+            . Les autres y figurent quand même : le théorème du toit, l'aire du
+            triangle ou l'intervalle de fluctuation sont écrits en Lean, mais
+            leur démonstration est admise, et ils portent cette mention sur le
+            site comme dans le livre. Les écrire sans les démontrer permet de
+            compter ce qui manque plutôt que de le passer sous silence ; c'est
+            une des choses que ce travail cherche à mesurer.
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-500">
             C'est une expérimentation, pas un manuel : rien ici n'a été relu par
@@ -160,7 +160,7 @@ export function HomePage() {
             <p>
               <strong className="text-ink-800">Le programme d'abord.</strong>{" "}
               Deux listes, une par cycle, recensent les théorèmes et propriétés
-              au programme — sans filtrer ceux qui se formalisent mal. Chaque
+              au programme, sans filtrer ceux qui se formalisent mal. Chaque
               ligne porte son statut : démontré, en cours, ou non formalisable
               en l'état.
             </p>
@@ -178,7 +178,7 @@ export function HomePage() {
             <p>
               <strong className="text-ink-800">La rédaction enfin.</strong> Le
               squelette du document français est engendré depuis le fichier Lean
-              — sections, énoncés, renvois aux lignes exactes — et les
+              (sections, énoncés, renvois aux lignes exactes) et les
               démonstrations sont transcrites à la main, en suivant les étapes
               du script formel plutôt qu'en le paraphrasant. Ce sont ces
               documents que le site affiche et que le livre compile.

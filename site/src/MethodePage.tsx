@@ -216,7 +216,7 @@ export function MethodePage() {
           Méthode
         </h1>
         <p className="mt-5 text-[17px] leading-relaxed text-ink-600">
-          Ces deux cent treize démonstrations ont été écrites avec Claude Code,
+          Ces démonstrations ont été écrites avec Claude Code,
           dans un va-et-vient constant avec le serveur de langage de Lean. Cette
           page raconte comment on s'y prend concrètement : l'atelier d'abord,
           puis le travail de formalisation lui-même.
@@ -293,8 +293,8 @@ export function MethodePage() {
             </li>
             <li>
               <strong>l'état du but</strong> à n'importe quelle ligne, au milieu
-              d'une preuve inachevée — la question « où en suis-je exactement ?
-              » a enfin une réponse ;
+              d'une preuve inachevée — la question « où en suis-je exactement ? »
+              a enfin une réponse ;
             </li>
             <li>
               <strong>l'essai de plusieurs tactiques</strong> sans toucher au
@@ -307,19 +307,17 @@ export function MethodePage() {
             </li>
           </ul>
           <p className="mt-3">
-            La différence n'est pas de confort mais de nature. Vérifier un nom
-            de lemme prend deux secondes au lieu de cinq minutes, donc on le
-            vérifie ; et une preuve dont chaque pas est vérifié au moment où on
+            Ce n'est plus une question de confort. Vérifier un nom de lemme
+            prend deux secondes au lieu de cinq minutes, donc on le vérifie ; et une preuve dont chaque pas est vérifié au moment où on
             l'écrit se construit, alors qu'une preuve écrite en aveugle se
             devine.
           </p>
           <p className="mt-3">
             À côté de cela, l'outillage est ordinaire : <code>elan</code> et{" "}
             <code>lake</code> pour la chaîne Lean, avec un{" "}
-            <code>lake build --wfail</code> qui refuse jusqu'aux simples
-            avertissements — une variable inutilisée casse la construction ; une
-            bibliothèque Lean par chapitre, pour ne recompiler qu'un chapitre à
-            la fois ; et <code>tectonic</code> pour les documents, qui ne
+            <code>lake build</code> dont le journal liste chaque{" "}
+            <code>sorry</code> ; une bibliothèque Lean par chapitre, pour ne
+            recompiler qu'un chapitre à la fois ; et <code>tectonic</code> pour les documents, qui ne
             télécharge que les paquets dont ils se servent. S'y ajoutent les{" "}
             <a
               className="text-brand-700 underline underline-offset-2"
@@ -343,7 +341,7 @@ export function MethodePage() {
           <p>
             Le théorème s'écrit avec <code>sorry</code>, et l'on vérifie qu'il
             compile. C'est le seul moment où l'on regarde l'énoncé pour
-            lui-même, sans se laisser distraire par la démonstration — et c'est
+            lui-même, sans se laisser distraire par la démonstration, et c'est
             là qu'on décide des hypothèses.
           </p>
           <Code>{`theorem somme_de_deux_impairs_est_paire {m n : ℕ}
@@ -354,8 +352,8 @@ export function MethodePage() {
             On descend d'un cran, et on regarde le but
           </h3>
           <p>
-            On remplace <code>sorry</code> par la première étape — défaire une
-            hypothèse, distinguer des cas, réécrire — puis on demande l'état du
+            On remplace <code>sorry</code> par la première étape (défaire une
+            hypothèse, distinguer des cas, réécrire), puis on demande l'état du
             but à cette ligne. Le reste suit : à chaque pas, ce qu'il reste à
             démontrer est sous les yeux.
           </p>
@@ -421,9 +419,9 @@ export function MethodePage() {
           <Titre id="chaine">3. De la preuve au livre : la chaîne</Titre>
           <p>
             Rien de ce qui suit la preuve n'est écrit deux fois. Le document
-            français est engendré à partir du fichier Lean — sections, énoncés,
+            français est engendré à partir du fichier Lean : sections, énoncés,
             et surtout les renvois <code>#Lnn</code> qui relient chaque bloc à
-            sa déclaration — puis complété à la main de ses démonstrations. Le
+            sa déclaration. On le complète ensuite à la main de ses démonstrations. Le
             reste en découle : les PDF de chapitre, le livre, les données du
             site.
           </p>
@@ -441,7 +439,7 @@ export function MethodePage() {
             désengage tous ses renvois en aval, et le site n'apparie plus rien :
             c'est arrivé, et une vérification d'intégration le rattrape
             désormais. Et le livre n'imprime que ce que les chapitres
-            contiennent — il ne peut pas être en avance sur eux.
+            contiennent : il ne peut pas être en avance sur eux.
           </p>
 
           <Titre id="enonce">4. Le plus dur reste d'écrire l'énoncé</Titre>
@@ -477,7 +475,7 @@ export function MethodePage() {
             donc celles qui ne le sont pas : <code>x/0</code> vaut zéro, la
             soustraction des entiers naturels est tronquée, la racine d'un
             négatif vaut zéro. Ces valeurs rendent vrais des énoncés dans des
-            cas où ils n'ont aucun sens mathématique — et il ne faut jamais les
+            cas où ils n'ont aucun sens mathématique, et il ne faut jamais les
             faire passer pour des résultats. Les énoncés du dépôt gardent donc
             leurs hypothèses même lorsque Lean s'en passerait.
           </p>
@@ -496,8 +494,8 @@ export function MethodePage() {
 
           <Titre id="chercher">5. Chercher avant d'écrire</Titre>
           <p>
-            Une bonne moitié du programme de lycée figure déjà dans Mathlib,
-            sous un autre nom et dans une généralité plus grande. Se lancer sans
+            Beaucoup de résultats du programme de lycée figurent déjà dans
+            Mathlib, sous un autre nom et dans une généralité plus grande. Se lancer sans
             avoir cherché revient à refaire, moins bien, un travail déjà fait.
             Trois manières de chercher, de la plus précise à la plus
             approximative :
@@ -520,10 +518,9 @@ export function MethodePage() {
             </li>
           </ul>
           <p className="mt-3">
-            Quand le résultat existe, le travail change de nature : il ne s'agit
-            plus de démontrer mais de{" "}
+            Quand le résultat existe, on ne démontre plus : on{" "}
             <strong>
-              vérifier que l'énoncé de la bibliothèque dit bien ce que dit le
+              vérifie que l'énoncé de la bibliothèque dit bien ce que dit le
               programme
             </strong>
             . Ce n'est pas toujours plus simple. L'argument d'un produit en est
@@ -535,8 +532,9 @@ export function MethodePage() {
           <Titre id="skills">6. Les skills du dépôt</Titre>
           <p>
             Une skill est un mode d'emploi que l'agent charge quand la tâche s'y
-            prête. Le dépôt en compte trois : deux encadrent les moments où l'on
-            écrit du français, la troisième les figures.
+            prête. Le dépôt en compte quatre : deux encadrent les moments où l'on
+            écrit du français, une les figures, la dernière les contributions à
+            Mathlib.
           </p>
 
           <div className="mt-5 rounded-lg border border-ink-200 p-5">
@@ -649,11 +647,33 @@ export function MethodePage() {
             </ul>
           </div>
 
+          <div className="mt-5 rounded-lg border border-ink-200 p-5">
+            <h3 className="font-mono text-[13px] font-semibold text-brand-700">
+              contribute-to-mathlib
+            </h3>
+            <p className="mt-2 text-[15px]">
+              Proposer à Mathlib ce que le dépôt a dû démontrer faute de le
+              trouver. Sa règle première :{" "}
+              <strong>vérifier que le manque est réel</strong> avant d'écrire une
+              ligne, car une PR qui double un lemme existant est fermée.
+            </p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14.5px] text-ink-600">
+              <li>
+                Les commentaires et les réponses de revue sont écrits par une
+                personne, pas par un modèle : c'est la règle de Mathlib.
+              </li>
+              <li>
+                Une PR fermée sans fusion se garde dans le dépôt, sous les noms
+                de Mathlib, jusqu'à ce que Mathlib ait le résultat.
+              </li>
+            </ul>
+          </div>
+
           <Titre id="lecons">7. Ce que la formalisation révèle</Titre>
           <p>
-            Le résultat le plus intéressant n'est pas la liste des théorèmes
-            démontrés, mais le déplacement de la frontière entre ce qu'on admet
-            et ce qu'on établit.
+            Ce que la formalisation donne de plus intéressant, c'est le
+            déplacement de la frontière entre ce qu'on admet et ce qu'on
+            établit, plus que la liste des théorèmes démontrés.
           </p>
           <p className="mt-3">
             Le programme du lycée admet beaucoup : théorème des valeurs
@@ -664,11 +684,18 @@ export function MethodePage() {
             <strong>
               L'espérance d'une loi binomiale, admise en première, est démontrée
               ici
-            </strong>{" "}
-            — Mathlib elle-même ne la contenait pas.{" "}
+            </strong>
+            : Mathlib elle-même ne la contenait pas.{" "}
             <strong>Le théorème du toit, admis lui aussi, ne l'est pas</strong>{" "}
             : sa démonstration repose sur un calcul de dimensions que l'énoncé
             scolaire ne laisse pas soupçonner.
+          </p>
+          <p className="mt-3">
+            Trois autres énoncés admis au lycée sont démontrés ici : le théorème
+            de Moivre–Laplace, à partir du théorème central limite de Mathlib ;
+            le volume d'un solide de révolution, par le théorème de Fubini et
+            l'aire du disque ; la correction du chiffrement RSA, qui n'utilise
+            que le petit théorème de Fermat et les restes chinois.
           </p>
           <p className="mt-3">
             L'intégrale offre le renversement le plus net. Au lycée, elle{" "}
