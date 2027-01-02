@@ -123,7 +123,7 @@ theorem tendsto_binomial_real_setOf_le (hp₀ : p ≠ 0) (hp₁ : p ≠ 1) (x : 
   have := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
   have h' := ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto' h (E := Iic x)
     (by simp)
-  simp only [ProbabilityMeasure.coe_mk, Measure.map_id] at h'
+  simp only [Measure.coe_toProbabilityMeasure, Measure.map_id] at h'
   rw [cdf_eq_real]
   convert (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp h' using 1
   · ext n

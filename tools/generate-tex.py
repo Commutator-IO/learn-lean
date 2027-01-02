@@ -180,6 +180,8 @@ def base_github(racine):
                               text=True).stdout.strip()
     remote = git("remote", "get-url", "origin")
     branche = git("rev-parse", "--abbrev-ref", "HEAD") or "main"
+    if branche == "HEAD":  # dépôt détaché : c'est le cas des vérifications d'une pull request
+        branche = "main"
     m = re.match(r"(?:git@github\.com:|https://github\.com/)(.+?)(?:\.git)?$", remote)
     if not m:
         return None
